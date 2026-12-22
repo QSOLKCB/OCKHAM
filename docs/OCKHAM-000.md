@@ -1,6 +1,6 @@
 # OCKHAM-000 — The Principle of Parsimony
 
-[Overview](../README.md) · [First experiment](OCKHAM-001.md) · [Architecture](ARCHITECTURE.md)
+[Overview](../README.md) · [The Audition](OCKHAM-000A.md) · [First experiment](OCKHAM-001.md) · [Architecture](ARCHITECTURE.md)
 
 **Proposed research protocol.** Does specialist training improve a small model's ability to eliminate work on unfamiliar problems without increasing the rate of incorrect transformations?
 
@@ -19,13 +19,17 @@ For each case, decide whether the proposed shortcut is valid or invalid under it
 
 The [curriculum plan](CURRICULUM.md) shows how to group linked records from OPT and INVARIANT so the same idea cannot enter both training and examination under different names.
 
-## Compare four candidates
+## Checkpoint selection and later training
+
+[OCKHAM-000A](OCKHAM-000A.md) starts with three unmodified checkpoints. The Qwen3-8B control remains fixed throughout. Only Qwen3-8B-Base and DeepSeek-R1-0528-Qwen3-8B compete. Compare both before training, then give both the same specialist training budget and evaluate on fresh reserved cases. Review independently checked correctness, invalid acceptances and coverage before using efficiency to distinguish comparable results. Treat a tie or regression against CONTROL as a finding to investigate.
+
+## Compare four variants of the selected checkpoint
 
 | Candidate | Base checkpoint | Specialist training |
 | --- | --- | --- |
-| A | Stock Qwen3-8B | None |
+| A | Selected unmodified checkpoint | None |
 | B | Same checkpoint after ablation | None |
-| C | Stock Qwen3-8B | OCKHAM curriculum |
+| C | Selected unmodified checkpoint | OCKHAM curriculum |
 | D | Same ablated checkpoint as B | OCKHAM curriculum |
 
 Use the same training examples and training budget for C and D. Record the precise modification used for B and D. Match inference precision, prompts, context limits, decoding and response budgets across all four. Disclose unavoidable differences.
