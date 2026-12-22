@@ -8,6 +8,8 @@ OCKHAM is an offline-first research programme inspired by William of Ockham and 
 
 > **Project status — Research design.** The Python example below runs today. The training pipeline, RAZOR verifier and Bun tooling are planned. We have yet to train or qualify an Ockham-8B model.
 
+[Replay the example](docs/OCKHAM-001.md) · [Research protocol](docs/OCKHAM-000.md) · [OPT and INVARIANT curriculum](docs/CURRICULUM.md) · [Architecture](docs/ARCHITECTURE.md) · [Lab roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
+
 ## The art of doing nothing
 
 A sensor records a series of readings. To find the net change, we could add up every rise and fall. How many readings do we actually need?
@@ -36,7 +38,7 @@ $$
 (13 - 10) + (8 - 13) + (15 - 8) = 15 - 10 = 5
 $$
 
-For a list of Python integers, the cancellation is exact. Both functions return zero for an empty list or a single reading. For longer lists, the shortcut reduces the number of subtractions from $n-1$ to one.
+For a list of Python integers, the cancellation is exact. Both functions return zero for an empty list or a single reading. For longer lists, the loop performs $n-1$ subtractions and the shortcut performs one.
 
 Now compare the last two samples on a system using binary64 floats.
 
@@ -48,6 +50,8 @@ Now compare the last two samples on a system using binary64 floats.
 The first floating-point subtraction rounds back to `1e16`. The next subtraction cancels it, losing the original unit. If the task requires reproducing the loop's floating-point result, the shortcut fails.
 
 **One line in the problem statement changes the verdict.** A useful model should be able to find the shortcut, state its assumptions and supply a counterexample when those assumptions change.
+
+The [reproduction guide](docs/OCKHAM-001.md) includes the five observed outputs and an offline check of 19,531 integer lists. These are checks of the example. The stock-model baseline remains open.
 
 ## How OCKHAM and RAZOR will work together
 
