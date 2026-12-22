@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Research protocol](OCKHAM-000.md) · [Lab roadmap](ROADMAP.md)
 
-**Design proposal.** The first goal is to replay a disputed result on a CPU without loading a language model. The example in [OCKHAM-001](OCKHAM-001.md) can already be checked by hand or with Python. The components below are planned.
+**Design proposal.** The first goal is to replay a disputed result on a CPU without loading a language model. The example in [OCKHAM-001](OCKHAM-001.md) can already be checked by hand or with Python. The [audition runner](OCKHAM-000A.md) now records checkpoint outputs and scores integer answers in Python. Bun checks the answer key. The independent Rust verifier and dashboard below are planned.
 
 ## Responsibilities
 

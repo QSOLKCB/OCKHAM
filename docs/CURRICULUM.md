@@ -6,6 +6,8 @@
 
 No repository contents have been ingested into a model. These are candidate sources for lessons. The examples below are public development material.
 
+The [public audition](OCKHAM-000A.md) exercises these five mechanisms with synthetic tasks. Treat them as exposed development families.
+
 ## Five starting points
 
 The [OPT transfer assessment](https://github.com/QSOLKCB/OPT/blob/90ac117a0cf9473b48f8a045bdb02fffce5941c8/sources/INVARIANT-CONVERGENCE.md) already maps all five founding records. Follow the revisions used in that assessment so each pair can be reviewed together.

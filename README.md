@@ -4,9 +4,19 @@
 
 Can a small language model discover which parts of a computation can disappear, explain why the answer stays the same, and recognise when the shortcut fails?
 
-OCKHAM is an offline-first research programme inspired by William of Ockham and the principle of parsimony. Our first candidate is Qwen3-8B. We want to find out whether specialist training helps it discover mathematical invariants and apply them to problems it has never seen.
+OCKHAM is an offline-first research programme inspired by William of Ockham and the principle of parsimony. We compare Qwen3-8B-Base and DeepSeek-R1-0528-Qwen3-8B against a pinned Qwen3-8B control. We want to find out whether specialist training helps it discover mathematical invariants and apply them to problems it has never seen.
 
-> **Project status — Research design.** The Python example below runs today. The training pipeline, RAZOR verifier and Bun tooling are planned. We have yet to train or qualify an Ockham-8B model.
+## OCKHAM-000A — The Audition
+
+[Run the audition](docs/OCKHAM-000A.md) · [Inspect the 1,000 questions](data/audition.jsonl) · [Model pins](ockham/models.py)
+
+The first round includes an offline dataset check, a local CUDA runner and replayable scores. CONTROL is pinned for comparison. Only ORIGIN and REASONER compete. A measured baseline requires a completed local run. Specialist training and the Rust verifier remain future work.
+
+From the repository root, check the dataset without downloading any models.
+
+```bash
+bash scripts/audition.sh check
+```
 
 [Replay the example](docs/OCKHAM-001.md) · [Research protocol](docs/OCKHAM-000.md) · [OPT and INVARIANT curriculum](docs/CURRICULUM.md) · [Architecture](docs/ARCHITECTURE.md) · [Lab roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
@@ -51,7 +61,7 @@ The first floating-point subtraction rounds back to `1e16`. The next subtraction
 
 **One line in the problem statement changes the verdict.** A useful model should be able to find the shortcut, state its assumptions and supply a counterexample when those assumptions change.
 
-The [reproduction guide](docs/OCKHAM-001.md) includes the five observed outputs and an offline check of 19,531 integer lists. These are checks of the example. The stock-model baseline remains open.
+The [reproduction guide](docs/OCKHAM-001.md) includes the five observed outputs and an offline check of 19,531 integer lists. These are checks of the example. The audition measures model answers separately.
 
 ## How OCKHAM and RAZOR will work together
 
@@ -69,16 +79,16 @@ The [reproduction guide](docs/OCKHAM-001.md) includes the five observed outputs 
 
 We will report computational cost separately. A faster incorrect answer earns no credit. An unchanged solution can earn full credit when the proposed shortcut would alter behaviour.
 
-## The first controlled study
+## After the audition
 
-Does specialist training improve simplification on unfamiliar problems? Does ablation contribute anything independently? We plan to compare four candidates derived from the same base checkpoint.
+Does specialist training improve simplification on unfamiliar problems? Does ablation contribute anything independently? Once a foundation is selected, we plan to compare four variants derived from that checkpoint. The original CONTROL remains frozen.
 
 | Candidate | Starting point | Specialist training |
 | --- | --- | --- |
-| A | Stock Qwen3-8B | None |
-| B | Ablated Qwen3-8B | None |
-| C | Stock Qwen3-8B | OCKHAM curriculum |
-| D | Ablated Qwen3-8B | OCKHAM curriculum |
+| A | Selected checkpoint | None |
+| B | Ablated selected checkpoint | None |
+| C | Selected checkpoint | OCKHAM curriculum |
+| D | Ablated selected checkpoint | OCKHAM curriculum |
 
 We will compare **A with C** and **B with D** to measure the effect of training. Comparing **A with B** and **C with D** tests the effect of ablation. We will keep prompts, inference settings and evaluation budgets consistent across candidates.
 
@@ -91,7 +101,8 @@ The primary measures will be the share of eligible tasks simplified correctly an
 | Mission | Planned outcome |
 | --- | --- |
 | **OCKHAM-000** · The Principle of Parsimony | Define input contracts, evidence standards and the evaluation protocol. |
-| **OCKHAM-001** · The Art of Doing Nothing | Establish a stock-model baseline on redundant operations and cases where removing them changes the answer. |
+| [**OCKHAM-000A** · The Audition](docs/OCKHAM-000A.md) | Compare two unmodified challengers with a fixed CONTROL on 1,000 public development cases. |
+| **OCKHAM-001** · The Art of Doing Nothing | Examine proposed loop eliminations and the reasons for keeping a loop. |
 | **OCKHAM-002–004** · Redundant Operations, Identity and Cancellation, Symmetry | Build the Python reference suite and the first independent Rust checks. |
 | **OCKHAM-005–007** · Invariants, Conservation, Unnecessary Information | Identify what stays constant and which inputs can be discarded. |
 | **OCKHAM-008–010** · Equivalent Representations, Dimensional Reduction, Algorithmic Complexity | Compare representations and measure how the work grows with input size. |
@@ -102,7 +113,7 @@ The primary measures will be the share of eligible tasks simplified correctly an
 
 ## Local development
 
-The planned toolchain keeps each component independently runnable.
+Python runs the audition and Bun provides an independent label check. The remaining components are planned.
 
 | Toolchain | Responsibility |
 | --- | --- |

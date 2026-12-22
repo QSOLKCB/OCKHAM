@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Research protocol](OCKHAM-000.md) · [Lab roadmap](ROADMAP.md)
 
-**Can a model eliminate a loop and recognise when it must keep it?** The first lab will ask stock Qwen3-8B to justify both decisions. The worked example below is public practice material. Keep it out of the unseen examination.
+**Can a model eliminate a loop and recognise when it must keep it?** This lab will ask for justifications beyond the numeric scores in [the audition](OCKHAM-000A.md). The worked example below is public practice material. Keep it out of the unseen examination.
 
 ## Reproduce the reference calculation
 
@@ -78,12 +78,12 @@ Expected output
 
 There are five choices per position and lengths zero through six, so the count is $1+5+25+125+625+3125+15625$. Agreement covers exactly that finite set. The general integer argument comes from the invariant above. The single floating-point mismatch refutes the corresponding universal claim.
 
-## Plan the stock-model baseline
+## Plan the explanation study
 
 1. Prepare new paired cases. Give the model the reference computation and the required behaviour. Keep expected verdicts and witnesses separate from its prompt.
 2. Freeze the stock checkpoint, cases, decoding settings and budget as described in [OCKHAM-000](OCKHAM-000.md).
 3. Ask for a proposed simplification or a reason to keep the original, the assumptions needed, and a test that could expose a mistake. Score the first response.
 4. Check each answer independently. Record missed opportunities and invalid transformations separately. Preserve unanswered cases and timeouts.
-5. Publish the run manifest, counts and representative failures. Mark the baseline as unrun until those records exist.
+5. Publish the run manifest, counts and representative failures. Mark this study as unrun until those records exist.
 
 A model that always keeps the loop avoids invalid changes but misses the integer opportunity. A model that always takes the shortcut fails the floating-point case. Report how often it gets **both sides** of a pair right.

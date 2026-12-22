@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Contribute a problem](../CONTRIBUTING.md)
 
-The programme begins with a research protocol and 18 proposed labs. The first two documents describe the design and a reproducible example. All model experiments remain open.
+The programme begins with a research protocol and 18 proposed labs. The [000A audition](OCKHAM-000A.md) adds a runnable public development set and a pinned control. No model scores are claimed. The separate 1,000-case examination in lab 018 remains reserved.
 
 The [proposed curriculum](CURRICULUM.md) pairs five INVARIANT records with OPT techniques for teaching and development.
 
@@ -11,7 +11,7 @@ The [proposed curriculum](CURRICULUM.md) pairs five INVARIANT records with OPT t
 | Mission | Research question | Evidence to retain |
 | --- | --- | --- |
 | [000 · The Principle of Parsimony](OCKHAM-000.md) | What counts as a correct simplification? | Contracts, study design and scoring rules |
-| [001 · The Art of Doing Nothing](OCKHAM-001.md) | When can an entire computation disappear? | Paired decisions and the first stock-model responses |
+| [001 · The Art of Doing Nothing](OCKHAM-001.md) | When can an entire computation disappear? | Paired decisions and the accompanying explanations |
 | 002 · Redundant Operations | Can a repeated calculation be safely reused? | Operation counts and a case where the input changes |
 | 003 · Identity and Cancellation | Which arithmetic assumptions permit cancellation? | Reference results and a rounding or overflow witness |
 | 004 · Symmetry | Can equivalent cases be checked once? | A partition of the domain and a check of its coverage |
