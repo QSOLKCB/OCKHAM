@@ -127,6 +127,7 @@ class LocalModel:
 
     def answer(self, question, budget):
         text = render(self.role, self.tokenizer, question)
+        stop_strings = ["\n"] if self.role == "origin" else None
         ids = self.tokenizer(text, return_tensors="pt",
                              add_special_tokens=self.role == "origin").input_ids.to("cuda:0")
         with self.torch.inference_mode():
@@ -134,11 +135,15 @@ class LocalModel:
                 input_ids=ids, attention_mask=self.torch.ones_like(ids),
                 do_sample=False, num_beams=1, max_new_tokens=budget,
                 pad_token_id=self.tokenizer.eos_token_id,
-                stop_strings=["\n"] if self.role == "origin" else None,
+                stop_strings=stop_strings,
                 tokenizer=self.tokenizer)
         new = result[0, ids.shape[1]:].tolist()
-        return dict(raw=self.tokenizer.decode(new, skip_special_tokens=True),
+        raw = self.tokenizer.decode(new, skip_special_tokens=True)
+        # A configured stop can coincide with the last allowed token.
+        capped = (len(new) == budget and new[-1] != self.tokenizer.eos_token_id
+                  and not any(stop in raw for stop in stop_strings or ()))
+        return dict(raw=raw,
                     prompt_sha256=digest(text.encode()), tokens=len(new),
                     input_tokens=ids.shape[1],
-                    capped=len(new) == budget and new[-1] != self.tokenizer.eos_token_id,
+                    capped=capped,
                     peak_bytes=self.torch.cuda.max_memory_allocated())

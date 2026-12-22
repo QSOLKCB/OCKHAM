@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import MagicMock, patch
 
-from ockham import models
+from ockham import audition, models
 
 
 class Loader(unittest.TestCase):
@@ -45,6 +45,33 @@ class Loader(unittest.TestCase):
             info.sha = "moving-revision"
             with self.assertRaisesRegex(ValueError, "different revision"):
                 models.provision(root, "reasoner")
+
+    def test_budget_boundary_scoring(self):
+        case = dict(id="boundary", category="general", family="arithmetic", pair=None, answer=123)
+        local = models.LocalModel.__new__(models.LocalModel)
+        local.tokenizer = MagicMock(eos_token_id=99)
+        local.tokenizer.apply_chat_template.return_value = "formatted prompt"
+        local.tokenizer.return_value.input_ids.to.return_value.shape = (1, 21)
+        local.model = MagicMock()
+        local.torch = MagicMock()
+        local.torch.cuda.max_memory_allocated.return_value = 256
+        generated = local.model.generate.return_value.__getitem__.return_value.tolist
+        for role, budget, last, raw, capped in [
+            ("origin", 3, 10, "123\n", False),
+            ("origin", audition.BUDGET, 10, "123\n", False),
+            ("origin", 3, 99, "123", False),
+            ("origin", 3, 3, "123", True),
+            ("control", 3, 10, "123\n", True),
+            ("reasoner", 3, 10, "123\n", True),
+        ]:
+            with self.subTest(role=role, budget=budget, last=last):
+                local.role = role
+                generated.return_value = [1] * (budget - 3) + [1, 2, last]
+                local.tokenizer.decode.return_value = raw
+                response = local.answer("Q", budget)
+                self.assertIs(response["capped"], capped)
+                totals = audition.score([case], [dict(response, id=case["id"], elapsed_ms=1)])["totals"]
+                self.assertEqual(totals["correct"], int(not capped))
 
     def test_generate_completion(self):
         torch = MagicMock()
