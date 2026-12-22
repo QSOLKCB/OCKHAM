@@ -20,7 +20,11 @@ export function reference({question, family, category}) {
     case "opt/prefix": return b*c + a-c;
 
     case "invariant/identity": return a+c*d;
-    case "invariant/fanout": return (c-d+e)*(a%2 ? -1 : 1);
+    case "invariant/fanout": {
+      const sum = (c-d+e)*(a%2 ? -1 : 1);
+      // An odd starting index can turn exact integer cancellation into -0.
+      return sum === 0 ? 0 : sum;
+    }
     case "invariant/cache": return b-1;
     case "invariant/mirror": return -b;
     case "invariant/prefix": return b;
